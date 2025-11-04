@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Acme Studio — Creative Solutions</title>
+  <meta name="description" content="Acme Studio provides professional web design & development services — elegant user experiences, performance-first websites, and reliable maintenance." />
+  <meta property="og:title" content="Acme Studio — Creative Solutions" />
+  <meta property="og:description" content="Professional web design & development services." />
+  <meta property="og:type" content="website" />
+  <meta name="author" content="Acme Studio" />
+
+  <style>
+    /* ---- Base / Variables ---- */
+    :root{
+      --bg:#0f172a;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#06b6d4; /* teal-ish */
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-width:1100px;
+      --gap:1.25rem;
+      --fw-regular: 400;
+      --fw-medium: 500;
+      --fw-bold: 700;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* ---- Reset-ish ---- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#071024 120%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:2rem 1rem;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      font-size:16px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:var(--gap);
+      margin-bottom:2rem;
+    }
+
+    .brand{
+      display:flex;
+      gap:.75rem;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#7c3aed 60%);
+      display:inline-grid;
+      place-items:center;
+      font-weight:700;
+      color:#021124;
+      box-shadow:0 6px 18px rgba(2,17,36,0.6);
+      flex:0 0 44px;
+    }
+    nav{display:flex;gap:1rem;align-items:center}
+    .nav-links{display:none}
+    .cta{
+      display:inline-block;
+      background:var(--accent);
+      color:#021124;
+      padding:.55rem .9rem;
+      border-radius:10px;
+      font-weight:600;
+      text-decoration:none;
+      box-shadow:0 6px 18px rgba(6,182,212,.12);
+    }
+
+    /* ---- Hero ---- */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:1.5rem;
+      align-items:center;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:1.6rem;
+      border-radius:var(--radius);
+      box-shadow:0 8px 30px rgba(2,8,23,0.6);
+      backdrop-filter: blur(6px);
+    }
+    .eyebrow{ color:var(--accent); font-weight:600; font-size:.95rem; margin-bottom:.25rem; display:inline-block }
+    h1{margin:.1rem 0 .4rem 0; font-size:clamp(1.4rem,2.6vw,2.2rem); line-height:1.05}
+    p.lead{color:var(--muted); margin:0 0 1rem 0}
+
+    .features{
+      display:grid;
+      gap:.9rem;
+      grid-template-columns:1fr;
+    }
+
+    .cards{display:grid; grid-template-columns:1fr; gap:.9rem}
+
+    .card{
+      background:var(--card);
+      padding:1rem;
+      border-radius:12px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.02), 0 6px 18px rgba(2,8,23,0.6);
+    }
+
+    .grid-2{display:grid; grid-template-columns:1fr; gap:1rem}
+
+    footer{
+      margin-top:1.25rem;
+      color:var(--muted);
+      font-size:.9rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    /* ---- Form ---- */
+    form{display:grid; gap:.7rem}
+    label{font-size:.9rem; color:var(--muted)}
+    input[type="text"], input[type="email"], textarea{
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:.65rem;
+      border-radius:8px;
+      color:inherit;
+      outline:none;
+      width:100%;
+    }
+    textarea{min-height:120px; resize:vertical; padding-top:.6rem}
+    .row{display:grid; gap:.7rem}
+    .btn{
+      display:inline-block;
+      padding:.6rem .9rem;
+      border-radius:10px;
+      font-weight:600;
+      text-decoration:none;
+      border:none;
+      cursor:pointer;
+      background:var(--accent);
+      color:#021124;
+    }
+
+    /* ---- Utilities ---- */
+    .muted{color:var(--muted); font-size:.95rem}
+    .small{font-size:.88rem}
+    .center{text-align:center}
+
+    /* ---- Responsive ---- */
+    @media(min-width:720px){
+      .hero{grid-template-columns: 1fr 420px}
+      .cards{grid-template-columns:repeat(3,1fr)}
+      .grid-2{grid-template-columns:1fr 1fr}
+      .nav-links{display:flex; gap:1rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <a class="brand" href="#" aria-label="Acme Studio homepage">
+        <div class="logo" aria-hidden="true">AS</div>
+        <div>
+          <div style="font-weight:700">Acme Studio</div>
+          <div class="muted small">Design • Web • Product</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary">
+        <div class="nav-links" role="navigation" aria-hidden="false">
+          <a href="#services" class="muted small">Services</a>
+          <a href="#work" class="muted small">Work</a>
+          <a href="#contact" class="muted small">Contact</a>
+        </div>
+        <a class="cta" href="#contact">Start a Project</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <span class="eyebrow">We build modern digital products</span>
+        <h1 id="hero-heading">Beautiful websites. Fast performance. Real results.</h1>
+        <p class="lead">We are a small team that ships production-ready web experiences — accessibility-first, mobile-optimized, and easy to maintain.</p>
+
+        <div class="cards" aria-hidden="false">
+          <div class="card">
+            <strong>Design & UX</strong>
+            <div class="muted small">Interaction design, visual systems, accessibility audits.</div>
+          </div>
+
+          <div class="card">
+            <strong>Web Development</strong>
+            <div class="muted small">Fast build, server-side rendering options, static sites & APIs.</div>
+          </div>
+
+          <div class="card">
+            <strong>Performance & Ops</strong>
+            <div class="muted small">Optimized bundles, CI/CD, monitoring and maintenance.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap">
+          <a href="#work" class="btn" role="button">See Our Work</a>
+          <a href="#services" class="muted small" style="align-self:center; padding:.5rem">View Services →</a>
+        </div>
+      </div>
+
+      <!-- Right column: quick contact card -->
+      <aside id="contact" class="card" aria-labelledby="contact-heading">
+        <h3 id="contact-heading" style="margin:0 0 .4rem 0">Get a free consultation</h3>
+        <p class="muted small" style="margin:0 0 .8rem 0">Share a few details and we'll reply within 1–2 business days.</p>
+
+        <form id="lead-form" novalidate>
+          <div class="row">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required placeholder="Your full name" />
+          </div>
+
+          <div class="row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Project summary, timeline, budget (optional)"></textarea>
+          </div>
+
+          <div style="display:flex; gap:.5rem; align-items:center; margin-top:.4rem">
+            <button type="submit" class="btn">Send request</button>
+            <div id="form-status" class="muted small" aria-live="polite" style="padding-left:.25rem"></div>
+          </div>
+        </form>
+      </aside>
+    </section>
+
+    <!-- Work / Features -->
+    <section style="margin-top:1rem">
+      <div class="eyebrow">How we work</div>
+      <div class="grid-2" style="margin-top:.6rem">
+        <div class="card">
+          <h4 style="margin:.1rem 0 .6rem 0">Strategy & Discovery</h4>
+          <p class="muted small">We begin by understanding your users, goals, and constraints — then we propose a pragmatic plan.</p>
+        </div>
+
+        <div class="card">
+          <h4 style="margin:.1rem 0 .6rem 0">Iterate & Ship</h4>
+          <p class="muted small">Short cycles, measurable outcomes. We ship incremental value and refine based on data.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted small">© <span id="year"></span> Acme Studio — All rights reserved.</div>
+      <div class="muted small">Built with care • <a href="#contact" class="muted small" style="text-decoration:underline">Contact us</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // small enhancements: year & form handling
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('lead-form');
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.textContent = '';
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      // Basic client-side validation
+      if (!name) {
+        status.textContent = 'Please enter your name.';
+        return;
+      }
+      if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+        status.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      // Simulate a successful submission (replace with real request in production)
+      status.textContent = 'Sending…';
+      setTimeout(() => {
+        status.textContent = 'Thanks — we received your request and will be in touch.';
+        form.reset();
+      }, 800);
+    });
+  </script>
+</body>
+</html>
